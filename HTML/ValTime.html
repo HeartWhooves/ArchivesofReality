@@ -262,7 +262,7 @@ let holidays = [];
 // 1. READ: Everyone loads the live holidays.json file normally
 async function loadHolidays() {
   try {
-    const res = await fetch(`${GITHUB_CONFIG.path}?v=${Date.now()}`);
+    const res = await fetch(`/${GITHUB_CONFIG.path}?v=${Date.now()}`);
     if (res.ok) {
       holidays = await res.json();
       renderAll(); // Replace with your calendar's UI refresh function
@@ -277,12 +277,12 @@ async function saveHolidaysToGitHub() {
   // Ask for your token (or reuse it for your current browser session)
   let token = sessionStorage.getItem("gh_pat");
   if (!token) {
-    token = prompt("Enter your GitHub Fine-Grained Token to publish changes:");
+    token = prompt("Super Duper Top Secret Password (annoying code string):");
     if (!token) return;
     sessionStorage.setItem("gh_pat", token.trim());
   }
 
-  const apiUrl = `https://github.com{GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
+  const apiUrl = `https://github.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
 
   try {
     // First, fetch the file's current SHA hash (required by GitHub API to update a file)
