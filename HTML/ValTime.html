@@ -273,7 +273,7 @@ async function loadHolidays() {
 }
 
 // 2. WRITE: Commits updated holidays.json directly to your GitHub repo
-async function saveHolidaysToGitHub() {
+async function saveHolidays() {
   // Ask for your token (or reuse it for your current browser session)
   let token = sessionStorage.getItem("gh_pat");
   if (!token) {
@@ -282,7 +282,7 @@ async function saveHolidaysToGitHub() {
     sessionStorage.setItem("gh_pat", token.trim());
   }
 
-  const apiUrl = `https://github.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
+  const apiUrl = `https://github.com/{GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
 
   try {
     // First, fetch the file's current SHA hash (required by GitHub API to update a file)
