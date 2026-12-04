@@ -19,6 +19,13 @@
     "name": "Zenith",
     "category": "seasonal",
     "note": "Exact midpoint of the year"
+  },
+  {
+    "id": "usr_1796383691380",
+    "month": 19,
+    "day": 1,
+    "name": "Hibernation",
+    "category": "sacred",
+    "note": ""
   }
-
 ]
