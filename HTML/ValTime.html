@@ -281,10 +281,11 @@ async function saveHolidays() {
     if (!token) return;
     sessionStorage.setItem("gh_pat", token.trim());
   }
+  const apiHost = "api" + ".github.com";
+  const apiRoute = "/repos/";
+  const apiUrl = `https://${apiHost}${apiRoute}${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
 
-  const apiUrl = `https://github.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
-
-  try {
+try {
     // First, fetch the file's current SHA hash (required by GitHub API to update a file)
     const getRes = await fetch(`${apiUrl}?ref=${GITHUB_CONFIG.branch}`, {
       headers: {
