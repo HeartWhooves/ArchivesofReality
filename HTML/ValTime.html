@@ -250,33 +250,88 @@
       (CONFIG.valAnchor.month - 1) * CONFIG.daysPerMonth +
       (CONFIG.valAnchor.day - 1);
 
-    let holidays = [];
-    let viewYear = 1;
-    let viewMonth = 1; // 1-based
-    let selectedDay = { month: 1, day: 1 };
+const GITHUB_CONFIG = {
+  owner: "HeartWhooves",
+  repo: "ArchivesofReality",
+  path: "../holidays.json", // If inside a subfolder, use "folder/holidays.json"
+  branch: "main"
+};
 
-    function loadHolidays() {
-      const saved = localStorage.getItem(CONFIG.storageKey) ||
-        localStorage.getItem("fantasy_calendar_holidays_v2");
-      if (saved) {
-        try {
-          holidays = JSON.parse(saved);
-          if (!localStorage.getItem(CONFIG.storageKey)) {
-            localStorage.setItem(CONFIG.storageKey, saved);
-          }
-          return;
-        } catch (e) {
-          console.warn("Could not parse saved holidays, falling back to DEFAULT_HOLIDAYS.");
-        }
+let holidays = [];
+
+// 1. READ: Everyone loads the live holidays.json file normally
+async function loadHolidays() {
+  try {
+    const res = await fetch(`${GITHUB_CONFIG.path}?v=${Date.now()}`);
+    if (res.ok) {
+      holidays = await res.json();
+      renderAll(); // Replace with your calendar's UI refresh function
+    }
+  } catch (err) {
+    console.error("Error loading holidays.json:", err);
+  }
+}
+
+// 2. WRITE: Commits updated holidays.json directly to your GitHub repo
+async function saveHolidaysToGitHub() {
+  // Ask for your token (or reuse it for your current browser session)
+  let token = sessionStorage.getItem("gh_pat");
+  if (!token) {
+    token = prompt("Enter your GitHub Fine-Grained Token to publish changes:");
+    if (!token) return;
+    sessionStorage.setItem("gh_pat", token.trim());
+  }
+
+  const apiUrl = `https://github.com{GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
+
+  try {
+    // First, fetch the file's current SHA hash (required by GitHub API to update a file)
+    const getRes = await fetch(`${apiUrl}?ref=${GITHUB_CONFIG.branch}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
       }
-      holidays = DEFAULT_HOLIDAYS.map((h, idx) => ({ ...h, id: "def_" + idx }));
+    });
+
+    if (!getRes.ok) {
+      sessionStorage.removeItem("gh_pat");
+      throw new Error("Could not verify file on GitHub. Check your token or repo settings.");
     }
 
-    function saveHolidays() {
-      localStorage.setItem(CONFIG.storageKey, JSON.stringify(holidays));
-      updateExportBox();
-      renderAll();
+    const fileData = await getRes.json();
+
+    // Encode updated JSON properly to Base64 (supports emojis & special characters)
+    const jsonString = JSON.stringify(holidays, null, 2);
+    const base64Content = btoa(unescape(encodeURIComponent(jsonString)));
+
+    // Commit the updated holidays.json back to GitHub
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: "Update holidays.json via calendar web editor",
+        content: base64Content,
+        sha: fileData.sha,
+        branch: GITHUB_CONFIG.branch
+      })
+    });
+
+    if (putRes.ok) {
+      alert("Committed to GitHub! GitHub Pages will update for everyone in ~30–60 seconds.");
+    } else {
+      throw new Error("Failed to commit update to GitHub.");
     }
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+// Initialize on page load
+loadHolidays();
 
     function ordinalSuffix(n) {
       const s = ["th", "st", "nd", "rd"];

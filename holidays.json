@@ -1,0 +1,7 @@
+
+[
+  { "month": 2, "day": 19, "name": "Val's B-day", "category": "sacred", "note": "Val's Birthday back home" },
+  { "month": 1, "day": 1, "name": "First Dawn (New Year)", "category": "festival", "note": "First day of the year" },
+  { "month": 10, "day": 13, "name": "Zenith", "category": "seasonal", "note": "Exact midpoint of the year" }
+
+]
