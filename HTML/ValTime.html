@@ -275,11 +275,11 @@ async function loadHolidays() {
 // 2. WRITE: Commits updated holidays.json directly to your GitHub repo
 async function saveHolidays() {
   // Ask for your token (or reuse it for your current browser session)
-  let token = sessionStorage.getItem("gh_pat");
+  let token = localStorage.getItem("gh_pat");
   if (!token) {
     token = prompt("Super Duper Top Secret Password (annoying code string):");
     if (!token) return;
-    sessionStorage.setItem("gh_pat", token.trim());
+    localStorage.setItem("gh_pat", token.trim());
   }
   const apiHost = "api" + ".github.com";
   const apiRoute = "/repos/";
@@ -295,8 +295,8 @@ try {
     });
 
     if (!getRes.ok) {
-      sessionStorage.removeItem("gh_pat");
-      throw new Error("Could not verify file on GitHub. Check your token or repo settings.");
+      localStorage.removeItem("gh_pat");
+      throw new Error("Error, get Jojo to help!!");
     }
 
     const fileData = await getRes.json();
@@ -322,7 +322,7 @@ try {
     });
 
     if (putRes.ok) {
-      alert("Committed to GitHub! GitHub Pages will update for everyone in ~30–60 seconds.");
+      alert("Holiday successfully added!");
     } else {
       throw new Error("Failed to commit update to GitHub.");
     }
