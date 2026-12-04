@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Val's Calendar</title>
+  <link rel="stylesheet" href="../styles.css?v=calendar" />
+</head>
+<body id="ValCalendar">
+  <div class="container">
+    <header>
+      <h1 id="worldTitle">Val's Calendar</h1>
+      <nav class="navigator">
+        <table class="navigator">
+          <th><a href="../index.html">Lobby</a></th>
+          <th><a href="About.html">About</a></th>
+          <th><a href="Viewport.html">Viewport</a></th>
+          <th><a href="Characters.html">Characters</a></th>
+          <th><a href="Worlds.html">Worlds</a></th>
+        </table>
+      </nav>
+      <img src="../images/Archive_Header.png" alt="Archive Header" id="HeaderImg" height="200px" style="display: block; margin: 0 auto; width: auto; max-width: fit-content;" />
+    </header>
+    
+    <div class="calendar-meta">
+      <div class="subtitle" id="calendarRuleSummary">42-hour days &bull; 19 months &times; 25 days (475 days/year)</div>
+      <div class="subtitle" id="irlClock">IRL: Loading...</div>
+    </div>
+
+    <!-- Live Status & Stats -->
+    <div class="hero-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>Current Homeworld Date &amp; Time</span>
+          <span class="subtitle" id="dayOfYearLabel">Day -- of 475</span>
+        </div>
+
+        <div class="today-holiday-banner" id="todayHolidayBanner">
+          <div class="today-holiday-label">Today's Holiday</div>
+          <div class="today-holiday-names" id="todayHolidayNames"></div>
+        </div>
+
+        <div class="val-date-big" id="valDateDisplay">Loading...</div>
+        <div class="val-time-big" id="valTimeDisplay">00:00:00</div>
+
+        <div class="progress-group">
+          <div class="progress-row">
+            <div class="progress-meta">
+              <span>Day Progress (42h cycle)</span>
+              <span id="dayPctLabel">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="dayProgressBar" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-meta">
+              <span>Year Progress (475 days)</span>
+              <span id="yearPctLabel">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill year" id="yearProgressBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Calendar &amp; Anchor Details</div>
+        <div class="stat-list">
+          <div class="stat-item">
+            <span class="stat-label">IRL Anchor</span>
+            <span class="stat-val" id="anchorIrlStat">--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Homeworld Anchor</span>
+            <span class="stat-val" id="anchorValStat">--</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Time Ratio</span>
+            <span class="stat-val" id="ratioStat">1 Val Day = 1.75 IRL Days</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Next Upcoming Holiday</span>
+            <span class="stat-val" id="nextHolidayStat">None scheduled</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Interactive Grid + Holiday Editor -->
+    <div class="main-grid">
+      <div class="card">
+        <div class="card-title">
+          <span id="gridHeaderTitle">Month View</span>
+          <div class="month-nav">
+            <button id="prevYearBtn" title="Previous Year">&laquo; Yr</button>
+            <button id="prevMonthBtn" title="Previous Month">&lsaquo; Mo</button>
+            <select id="monthSelect"></select>
+            <input type="number" id="yearInput" style="width: 82px;" title="Val Year" />
+            <button id="nextMonthBtn" title="Next Month">Mo &rsaquo;</button>
+            <button id="nextYearBtn" title="Next Year">Yr &raquo;</button>
+            <button id="jumpTodayBtn" class="primary">Today</button>
+          </div>
+        </div>
+        <div class="subtitle" id="gridSubInfo">Click any day to inspect or add holidays.</div>
+        <div class="days-grid" id="daysGrid"></div>
+      </div>
+
+      <div class="side-stack">
+        <!-- Holiday Manager -->
+        <div class="card">
+          <div class="card-title">
+            <span>Holiday Manager</span>
+            <span class="subtitle" id="holidayCountBadge">0 total</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-full">
+              <label class="field-label" for="holNameInput">Holiday Name</label>
+              <input type="text" id="holNameInput" placeholder="e.g., Midyear Lantern Festival" />
+            </div>
+            <div>
+              <label class="field-label" for="holMonthInput">Month</label>
+              <select id="holMonthInput"></select>
+            </div>
+            <div>
+              <label class="field-label" for="holDayInput">Day (1 - 25)</label>
+              <input type="number" id="holDayInput" min="1" max="25" value="1" />
+            </div>
+            <div>
+              <label class="field-label" for="holCategoryInput">Category</label>
+              <select id="holCategoryInput">
+                <option value="festival">Festival (Gold)</option>
+                <option value="seasonal">Seasonal (Green)</option>
+                <option value="civic">Civic (Blue)</option>
+                <option value="sacred">Sacred (Purple)</option>
+                <option value="memorial">Memorial (Rose)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="holNoteInput">Short Note (Optional)</label>
+              <input type="text" id="holNoteInput" placeholder="Traditions, lore..." />
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="addHolidayBtn" class="primary">+ Add Holiday</button>
+            <button id="toggleExportBtn">Export Config Code</button>
+            <button id="resetStorageBtn" class="danger" title="Clear browser-added holidays and revert to file CONFIG">Reset Browser Edits</button>
+          </div>
+
+          <div class="export-box" id="exportBox">
+            <label class="field-label" style="margin-bottom: 6px;">
+              Copy &amp; paste this array over <code>DEFAULT_HOLIDAYS</code> inside your HTML file to make your browser edits permanent:
+            </label>
+            <textarea id="exportTextarea" readonly></textarea>
+            <div class="btn-row">
+              <button id="copyExportBtn" class="primary">Copy to Clipboard</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming & Selected Day Holidays -->
+        <div class="card">
+          <div class="card-title">
+            <span id="listPanelTitle">Upcoming Holidays</span>
+            <select id="listFilterSelect">
+              <option value="upcoming">Upcoming</option>
+              <option value="selected">Selected Day</option>
+              <option value="month">Current Grid Month</option>
+              <option value="all">All Holidays</option>
+            </select>
+          </div>
+          <div class="holiday-list" id="holidayListContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real-World Date Converter -->
+    <div class="card">
+      <div class="card-title">IRL &rarr; Val Date Converter</div>
+      <div class="converter-row">
+        <div>
+          <label class="field-label" for="irlDateInput">Real-World Date &amp; Time (Local)</label>
+          <input type="datetime-local" id="irlDateInput" />
+        </div>
+        <button id="convertNowBtn">Use Current Time</button>
+      </div>
+      <div class="converter-result" id="converterResult">Select a real-world date and time above to convert.</div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    //  USER CONFIGURATION — EDIT THESE VALUES ANYTIME IN A TEXT EDITOR
+    // =========================================================================
+    const CONFIG = {
+      title: "Val Calendar Tracker",
+
+      // Length of one val day in real-world hours
+      hoursPerDay: 42,
+
+      // Number of days in each month
+      daysPerMonth: 25,
+
+      // Names of the 19 months (1st through 19th)
+      monthNames: [
+        "First", "Second", "Third", "Fourth", "Fifth",
+        "Sixth", "Seventh", "Eighth", "Ninth", "Tenth",
+        "Eleventh", "Twelfth", "Thirteenth", "Fourteenth", "Fifteenth",
+        "Sixteenth", "Seventeenth", "Eighteenth", "Nineteenth"
+      ],
+
+      // Anchor point: Real-world local date/time -> Val Year, Month (1-19), Day (1-25)
+      // Format for irlAnchorISO: "YYYY-MM-DDTHH:mm:ss" (uses your computer's local timezone)
+      irlAnchorISO: "2026-02-19T00:00:00",
+      valAnchor: {
+        year: 1,
+        month: 2, // 2 = Second Month
+        day: 19   // 19th day of the Second Month
+      },
+
+      // LocalStorage key for holidays added directly in the browser
+      storageKey: "val_calendar_holidays_v2"
+    };
+
+    // =========================================================================
+    //  DEFAULT HOLIDAYS — ADD YOUR PRE-PLANNED HOLIDAYS HERE!
+    //  Format: { month: 1-19, day: 1-25, name: "Holiday Name", category: "festival|seasonal|civic|sacred|memorial", note: "Optional" }
+    // =========================================================================
+    const DEFAULT_HOLIDAYS = [
+      { month: 1, day: 1, name: "First Dawn (New Year)", category: "festival", note: "Celebration of the turning of the 475-day year." },
+      { month: 2, day: 19, name: "Anchor Convergence", category: "civic", note: "Marks the alignment between worlds." },
+      { month: 10, day: 13, name: "Midyear Zenith", category: "seasonal", note: "Exact midpoint of the 19-month cycle." }
+    ];
+
+    // =========================================================================
+    //  CORE CALENDAR ENGINE (NO NEED TO EDIT BELOW UNLESS CUSTOMIZING LOGIC)
+    // =========================================================================
+    const MS_PER_VAL_HOUR = 3600 * 1000;
+    const MS_PER_VAL_DAY = CONFIG.hoursPerDay * MS_PER_VAL_HOUR;
+    const MONTHS_PER_YEAR = CONFIG.monthNames.length;
+    const DAYS_PER_YEAR = MONTHS_PER_YEAR * CONFIG.daysPerMonth;
+
+    // Anchor calculations
+    const ANCHOR_IRL_MS = new Date(CONFIG.irlAnchorISO).getTime();
+    const ANCHOR_VAL_DAY_INDEX =
+      (CONFIG.valAnchor.year - 1) * DAYS_PER_YEAR +
+      (CONFIG.valAnchor.month - 1) * CONFIG.daysPerMonth +
+      (CONFIG.valAnchor.day - 1);
+
+    let holidays = [];
+    let viewYear = 1;
+    let viewMonth = 1; // 1-based
+    let selectedDay = { month: 1, day: 1 };
+
+    function loadHolidays() {
+      const saved = localStorage.getItem(CONFIG.storageKey) ||
+        localStorage.getItem("fantasy_calendar_holidays_v2");
+      if (saved) {
+        try {
+          holidays = JSON.parse(saved);
+          if (!localStorage.getItem(CONFIG.storageKey)) {
+            localStorage.setItem(CONFIG.storageKey, saved);
+          }
+          return;
+        } catch (e) {
+          console.warn("Could not parse saved holidays, falling back to DEFAULT_HOLIDAYS.");
+        }
+      }
+      holidays = DEFAULT_HOLIDAYS.map((h, idx) => ({ ...h, id: "def_" + idx }));
+    }
+
+    function saveHolidays() {
+      localStorage.setItem(CONFIG.storageKey, JSON.stringify(holidays));
+      updateExportBox();
+      renderAll();
+    }
+
+    function ordinalSuffix(n) {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]);
+    }
+
+    function irlMsToVal(irlMs) {
+      const elapsedMs = irlMs - ANCHOR_IRL_MS;
+      const elapsedValDaysFloat = elapsedMs / MS_PER_VAL_DAY;
+      const totalValDays = ANCHOR_VAL_DAY_INDEX + elapsedValDaysFloat;
+
+      const wholeDays = Math.floor(totalValDays);
+      const dayFraction = totalValDays - wholeDays;
+
+      const year = Math.floor(wholeDays / DAYS_PER_YEAR) + 1;
+      let dayOfYearZero = wholeDays % DAYS_PER_YEAR;
+      if (dayOfYearZero < 0) dayOfYearZero += DAYS_PER_YEAR;
+
+      const monthIndex = Math.floor(dayOfYearZero / CONFIG.daysPerMonth);
+      const dayOfMonth = (dayOfYearZero % CONFIG.daysPerMonth) + 1;
+
+      const totalSecondsInDay = Math.floor(dayFraction * CONFIG.hoursPerDay * 3600);
+      const hour = Math.floor(totalSecondsInDay / 3600);
+      const minute = Math.floor((totalSecondsInDay % 3600) / 60);
+      const second = totalSecondsInDay % 60;
+
+      return {
+        year,
+        month: monthIndex + 1,
+        monthName: CONFIG.monthNames[monthIndex],
+        day: dayOfMonth,
+        dayOfYear: dayOfYearZero + 1,
+        hour,
+        minute,
+        second,
+        dayFraction,
+        yearFraction: (dayOfYearZero + dayFraction) / DAYS_PER_YEAR
+      };
+    }
+
+    function pad2(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function formatValDate(f) {
+      return `${ordinalSuffix(f.day)} of the ${f.monthName} Month, Year ${f.year}`;
+    }
+
+    function getHolidaysForDate(month, day) {
+      return holidays.filter(h => Number(h.month) === Number(month) && Number(h.day) === Number(day));
+    }
+
+    function getUpcomingHolidays(currentMonth, currentDay, count = 6) {
+      const currentDoy = (currentMonth - 1) * CONFIG.daysPerMonth + currentDay;
+      const mapped = holidays.map(h => {
+        const doy = (h.month - 1) * CONFIG.daysPerMonth + h.day;
+        let diff = doy - currentDoy;
+        if (diff < 0) diff += DAYS_PER_YEAR;
+        return { ...h, daysUntil: diff };
+      });
+      mapped.sort((a, b) => a.daysUntil - b.daysUntil);
+      return mapped.slice(0, count);
+    }
+
+    // =========================================================================
+    //  UI INITIALIZATION & RENDERING
+    // =========================================================================
+    function initSelectors() {
+      const monthSelect = document.getElementById("monthSelect");
+      const holMonthInput = document.getElementById("holMonthInput");
+      monthSelect.innerHTML = "";
+      holMonthInput.innerHTML = "";
+
+      CONFIG.monthNames.forEach((name, idx) => {
+        const mNum = idx + 1;
+        const opt1 = document.createElement("option");
+        opt1.value = mNum;
+        opt1.textContent = `${mNum}. ${name} Month`;
+        monthSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = mNum;
+        opt2.textContent = `${mNum}. ${name}`;
+        holMonthInput.appendChild(opt2);
+      });
+
+      document.getElementById("holDayInput").max = CONFIG.daysPerMonth;
+      document.getElementById("worldTitle").textContent = CONFIG.title;
+      document.getElementById("calendarRuleSummary").textContent =
+        `${CONFIG.hoursPerDay}-hour days • ${MONTHS_PER_YEAR} months × ${CONFIG.daysPerMonth} days (${DAYS_PER_YEAR} days/year)`;
+
+      const anchorDateObj = new Date(CONFIG.irlAnchorISO);
+      document.getElementById("anchorIrlStat").textContent = anchorDateObj.toLocaleString([], {
+        year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+      document.getElementById("anchorValStat").textContent =
+        `${ordinalSuffix(CONFIG.valAnchor.day)} of ${CONFIG.monthNames[CONFIG.valAnchor.month - 1]}, Yr ${CONFIG.valAnchor.year}`;
+
+      const ratio = (CONFIG.hoursPerDay / 24).toFixed(2).replace(/\.00$/, "");
+      document.getElementById("ratioStat").textContent = `1 Val Day = ${ratio} IRL Days`;
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      document.getElementById("irlClock").textContent = "IRL: " + now.toLocaleString([], {
+        weekday: "short", year: "numeric", month: "short", day: "numeric",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+
+      const f = irlMsToVal(now.getTime());
+      document.getElementById("valDateDisplay").textContent = formatValDate(f);
+      document.getElementById("valTimeDisplay").textContent =
+        `${pad2(f.hour)}:${pad2(f.minute)}:${pad2(f.second)} / ${CONFIG.hoursPerDay}:00:00`;
+      document.getElementById("dayOfYearLabel").textContent = `Day ${f.dayOfYear} of ${DAYS_PER_YEAR}`;
+
+      const dayPct = (f.dayFraction * 100).toFixed(1);
+      const yearPct = (f.yearFraction * 100).toFixed(2);
+      document.getElementById("dayPctLabel").textContent = `${dayPct}%`;
+      document.getElementById("dayProgressBar").style.width = `${dayPct}%`;
+      document.getElementById("yearPctLabel").textContent = `${yearPct}%`;
+      document.getElementById("yearProgressBar").style.width = `${yearPct}%`;
+
+      // Check today's holidays
+      const todaysHols = getHolidaysForDate(f.month, f.day);
+      const banner = document.getElementById("todayHolidayBanner");
+      if (todaysHols.length > 0) {
+        banner.classList.add("active");
+        document.getElementById("todayHolidayNames").textContent = todaysHols.map(h => h.name).join(" • ");
+      } else {
+        banner.classList.remove("active");
+      }
+
+      // Next upcoming holiday stat
+      const upcoming = getUpcomingHolidays(f.month, f.day, 1);
+      const nextStat = document.getElementById("nextHolidayStat");
+      if (upcoming.length > 0) {
+        const next = upcoming[0];
+        const whenText = next.daysUntil === 0 ? "Today!" : `in ${next.daysUntil} day${next.daysUntil === 1 ? "" : "s"}`;
+        nextStat.textContent = `${next.name} (${whenText})`;
+      } else {
+        nextStat.textContent = "None scheduled";
+      }
+    }
+
+    function renderMonthGrid() {
+      const nowVal = irlMsToVal(Date.now());
+      document.getElementById("monthSelect").value = viewMonth;
+      document.getElementById("yearInput").value = viewYear;
+      document.getElementById("gridHeaderTitle").textContent =
+        `${CONFIG.monthNames[viewMonth - 1]} Month — Year ${viewYear}`;
+
+      const grid = document.getElementById("daysGrid");
+      grid.innerHTML = "";
+
+      for (let d = 1; d <= CONFIG.daysPerMonth; d++) {
+        const cell = document.createElement("div");
+        cell.className = "day-cell";
+
+        const isToday = (viewYear === nowVal.year && viewMonth === nowVal.month && d === nowVal.day);
+        const isSelected = (viewMonth === selectedDay.month && d === selectedDay.day);
+
+        if (isToday) cell.classList.add("today");
+        if (isSelected) cell.classList.add("selected");
+
+        const header = document.createElement("div");
+        header.className = "day-header";
+        header.innerHTML = `<span>${d}</span>${isToday ? '<span class="today-tag">Today</span>' : ''}`;
+        cell.appendChild(header);
+
+        const hols = getHolidaysForDate(viewMonth, d);
+        if (hols.length > 0) {
+          const holWrap = document.createElement("div");
+          holWrap.className = "day-holidays";
+          hols.forEach(h => {
+            const pill = document.createElement("div");
+            pill.className = `holiday-pill cat-${h.category || "festival"}`;
+            pill.textContent = h.name;
+            pill.title = h.note ? `${h.name}: ${h.note}` : h.name;
+            holWrap.appendChild(pill);
+          });
+          cell.appendChild(holWrap);
+        }
+
+        cell.addEventListener("click", () => {
+          selectedDay = { month: viewMonth, day: d };
+          document.getElementById("holMonthInput").value = viewMonth;
+          document.getElementById("holDayInput").value = d;
+          document.getElementById("listFilterSelect").value = "selected";
+          renderMonthGrid();
+          renderHolidayList();
+        });
+
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderHolidayList() {
+      const container = document.getElementById("holidayListContainer");
+      const filter = document.getElementById("listFilterSelect").value;
+      const nowVal = irlMsToVal(Date.now());
+      document.getElementById("holidayCountBadge").textContent = `${holidays.length} total`;
+
+      let items = [];
+      if (filter === "upcoming") {
+        document.getElementById("listPanelTitle").textContent = "Upcoming Holidays";
+        items = getUpcomingHolidays(nowVal.month, nowVal.day, 15);
+      } else if (filter === "selected") {
+        document.getElementById("listPanelTitle").textContent =
+          `Holidays: ${ordinalSuffix(selectedDay.day)} of ${CONFIG.monthNames[selectedDay.month - 1]}`;
+        items = getHolidaysForDate(selectedDay.month, selectedDay.day);
+      } else if (filter === "month") {
+        document.getElementById("listPanelTitle").textContent =
+          `Holidays in ${CONFIG.monthNames[viewMonth - 1]} Month`;
+        items = holidays
+          .filter(h => Number(h.month) === Number(viewMonth))
+          .sort((a, b) => a.day - b.day);
+      } else {
+        document.getElementById("listPanelTitle").textContent = "All Holidays";
+        items = [...holidays].sort((a, b) => (a.month - b.month) || (a.day - b.day));
+      }
+
+      container.innerHTML = "";
+      if (items.length === 0) {
+        container.innerHTML = `<div class="subtitle" style="padding: 8px 0;">No holidays found for this view.</div>`;
+        return;
+      }
+
+      items.forEach(h => {
+        const row = document.createElement("div");
+        row.className = "holiday-row";
+
+        const dateLabel = `${ordinalSuffix(h.day)} of ${CONFIG.monthNames[h.month - 1]}`;
+        const extra = h.daysUntil !== undefined
+          ? (h.daysUntil === 0 ? " • Today" : ` • in ${h.daysUntil}d`)
+          : "";
+        const noteHtml = h.note ? `<div class="holiday-row-meta">${h.note}</div>` : "";
+
+        row.innerHTML = `
+          <div class="holiday-row-info">
+            <div class="holiday-row-title">${h.name}</div>
+            <div class="holiday-row-meta">${dateLabel}${extra} &bull; ${h.category || "festival"}</div>
+            ${noteHtml}
+          </div>
+          <button class="danger" data-id="${h.id}" title="Delete Holiday">&times;</button>
+        `;
+
+        row.querySelector("button").addEventListener("click", () => {
+          holidays = holidays.filter(item => item.id !== h.id);
+          saveHolidays();
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    function updateExportBox() {
+      const cleanList = holidays.map(({ month, day, name, category, note }) => {
+        const obj = { month: Number(month), day: Number(day), name, category: category || "festival" };
+        if (note) obj.note = note;
+        return obj;
+      });
+      document.getElementById("exportTextarea").value =
+        "const DEFAULT_HOLIDAYS = " + JSON.stringify(cleanList, null, 2) + ";";
+    }
+
+    function updateConverter() {
+      const val = document.getElementById("irlDateInput").value;
+      const out = document.getElementById("converterResult");
+      if (!val) {
+        out.textContent = "Select a real-world date and time above to convert.";
+        return;
+      }
+      const ms = new Date(val).getTime();
+      if (isNaN(ms)) {
+        out.textContent = "Invalid date.";
+        return;
+      }
+      const f = irlMsToVal(ms);
+      const hols = getHolidaysForDate(f.month, f.day);
+      const holText = hols.length > 0 ? ` — Holiday: ${hols.map(h => h.name).join(", ")}` : "";
+      out.innerHTML = `<strong>${formatValDate(f)}</strong> at <strong>${pad2(f.hour)}:${pad2(f.minute)}</strong> (Day ${f.dayOfYear} of ${DAYS_PER_YEAR})${holText}`;
+    }
+
+    function setConverterToNow() {
+      const now = new Date();
+      const localISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      document.getElementById("irlDateInput").value = localISO;
+      updateConverter();
+    }
+
+    function renderAll() {
+      updateLiveClock();
+      renderMonthGrid();
+      renderHolidayList();
+    }
+
+    // =========================================================================
+    //  EVENT LISTENERS
+    // =========================================================================
+    document.getElementById("prevMonthBtn").addEventListener("click", () => {
+      viewMonth--;
+      if (viewMonth < 1) {
+        viewMonth = MONTHS_PER_YEAR;
+        viewYear--;
+      }
+      renderMonthGrid();
+      if (document.getElementById("listFilterSelect").value === "month") renderHolidayList();
+    });
+
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      viewMonth++;
+      if (viewMonth > MONTHS_PER_YEAR) {
+        viewMonth = 1;
+        viewYear++;
+      }
+      renderMonthGrid();
+      if (document.getElementById("listFilterSelect").value === "month") renderHolidayList();
+    });
+
+    document.getElementById("prevYearBtn").addEventListener("click", () => {
+      viewYear--;
+      renderMonthGrid();
+    });
+
+    document.getElementById("nextYearBtn").addEventListener("click", () => {
+      viewYear++;
+      renderMonthGrid();
+    });
+
+    document.getElementById("monthSelect").addEventListener("change", (e) => {
+      viewMonth = Number(e.target.value);
+      renderMonthGrid();
+      if (document.getElementById("listFilterSelect").value === "month") renderHolidayList();
+    });
+
+    document.getElementById("yearInput").addEventListener("change", (e) => {
+      viewYear = Number(e.target.value) || 1;
+      renderMonthGrid();
+    });
+
+    document.getElementById("jumpTodayBtn").addEventListener("click", () => {
+      const nowF = irlMsToVal(Date.now());
+      viewYear = nowF.year;
+      viewMonth = nowF.month;
+      selectedDay = { month: nowF.month, day: nowF.day };
+      renderMonthGrid();
+      renderHolidayList();
+    });
+
+    document.getElementById("addHolidayBtn").addEventListener("click", () => {
+      const name = document.getElementById("holNameInput").value.trim();
+      const month = Number(document.getElementById("holMonthInput").value);
+      const day = Number(document.getElementById("holDayInput").value);
+      const category = document.getElementById("holCategoryInput").value;
+      const note = document.getElementById("holNoteInput").value.trim();
+
+      if (!name) {
+        alert("Please enter a holiday name.");
+        return;
+      }
+      if (day < 1 || day > CONFIG.daysPerMonth) {
+        alert(`Day must be between 1 and ${CONFIG.daysPerMonth}.`);
+        return;
+      }
+
+      holidays.push({
+        id: "usr_" + Date.now(),
+        month,
+        day,
+        name,
+        category,
+        note
+      });
+
+      document.getElementById("holNameInput").value = "";
+      document.getElementById("holNoteInput").value = "";
+      viewMonth = month;
+      selectedDay = { month, day };
+      saveHolidays();
+    });
+
+    document.getElementById("listFilterSelect").addEventListener("change", renderHolidayList);
+
+    document.getElementById("toggleExportBtn").addEventListener("click", () => {
+      const box = document.getElementById("exportBox");
+      box.classList.toggle("active");
+      updateExportBox();
+    });
+
+    document.getElementById("copyExportBtn").addEventListener("click", () => {
+      const textarea = document.getElementById("exportTextarea");
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value);
+      const btn = document.getElementById("copyExportBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy to Clipboard"), 1500);
+    });
+
+    document.getElementById("resetStorageBtn").addEventListener("click", () => {
+      if (confirm("Reset browser-added holidays and revert strictly to DEFAULT_HOLIDAYS in your HTML file?")) {
+        localStorage.removeItem(CONFIG.storageKey);
+        loadHolidays();
+        updateExportBox();
+        renderAll();
+      }
+    });
+
+    document.getElementById("irlDateInput").addEventListener("input", updateConverter);
+    document.getElementById("convertNowBtn").addEventListener("click", setConverterToNow);
+
+    // Boot
+    loadHolidays();
+    initSelectors();
+    const initialF = irlMsToVal(Date.now());
+    viewYear = initialF.year;
+    viewMonth = initialF.month;
+    selectedDay = { month: initialF.month, day: initialF.day };
+    document.getElementById("holMonthInput").value = initialF.month;
+    document.getElementById("holDayInput").value = initialF.day;
+
+    setConverterToNow();
+    updateExportBox();
+    renderAll();
+    setInterval(updateLiveClock, 1000);
+  </script>
+</body>
+</html>

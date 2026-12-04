@@ -1,0 +1,13 @@
+{
+  "scope": "global",
+  "globalEnabled": false,
+  "pageSize": "a5",
+  "marginMm": 18,
+  "gapPx": 24,
+  "propertiesMode": "sidebar",
+  "calloutStyle": "cards",
+  "background": "plain",
+  "toolbarScope": "all",
+  "hiddenControls": [],
+  "commandButtons": []
+}

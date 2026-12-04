@@ -774,3 +774,668 @@ summary {
   box-sizing: border-box; /* Ensures padding/border is included in the element's total width/height */
 }
 
+/* Val Calendar Tracker styles */
+#ValCalendar {
+      --bg: #0f1117;
+      --surface: #181b24;
+      --surface-alt: #202430;
+      --border: #2c3142;
+      --text: #e6e9f0;
+      --muted: #949cb0;
+      --accent: #8b5cf6;
+      --accent-soft: rgba(139, 92, 246, 0.16);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+    }
+
+    #ValCalendar,
+#ValCalendar * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    #ValCalendar {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+
+    #ValCalendar .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #ValCalendar header {
+      display: block;
+    }
+
+    #ValCalendar .calendar-meta {
+  color: #be7c01;
+  background-color: #050505ce;
+  padding: 25px;
+  border: 2px solid #be7c01;
+  margin: 20px;
+  margin-left: -5px;
+  resize: none;
+  cursor:default;
+  width : 80%;
+  field-sizing: content;
+  font-size: 120%;
+  font-family: 'Courier New', Courier, monospace;
+  cursor: context-menu;
+  border-radius: 30px;
+  opacity: 1;
+  box-shadow: 0px 0px 10px #be7c01;
+  position:relative;
+  left: 10%;
+    }
+
+    #ValCalendar .subtitle {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    #ValCalendar .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    #ValCalendar .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero Live Clock */
+    #ValCalendar .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      #ValCalendar .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #ValCalendar .val-date-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    #ValCalendar .val-time-big {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 14px;
+    }
+
+    #ValCalendar .today-holiday-banner {
+      display: none;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    #ValCalendar .today-holiday-banner.active {
+      display: block;
+    }
+
+    #ValCalendar .today-holiday-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    #ValCalendar .today-holiday-names {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    #ValCalendar .progress-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    #ValCalendar .progress-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #ValCalendar .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    #ValCalendar .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    #ValCalendar .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    #ValCalendar .progress-fill.year {
+      background: var(--emerald);
+    }
+
+    #ValCalendar .stat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.875rem;
+    }
+
+    #ValCalendar .stat-item {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #ValCalendar .stat-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    #ValCalendar .stat-label {
+      color: var(--muted);
+    }
+
+    #ValCalendar .stat-val {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Main Workspace Grid */
+    #ValCalendar .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      #ValCalendar .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Month Grid Browser */
+    #ValCalendar .month-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #ValCalendar button,
+#ValCalendar select,
+#ValCalendar input {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    #ValCalendar button {
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    #ValCalendar button:hover {
+      background: #292e3d;
+      border-color: #3f465e;
+    }
+
+    #ValCalendar button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    #ValCalendar button.primary:hover {
+      background: #7c3aed;
+    }
+
+    #ValCalendar button.danger {
+      color: var(--rose);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    #ValCalendar button.danger:hover {
+      background: var(--rose-soft);
+    }
+
+    #ValCalendar .days-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      #ValCalendar .days-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #ValCalendar .day-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    #ValCalendar .day-cell:hover {
+      border-color: var(--accent);
+    }
+
+    #ValCalendar .day-cell.today {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    #ValCalendar .day-cell.selected {
+      box-shadow: 0 0 0 2px var(--sky);
+    }
+
+    #ValCalendar .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    #ValCalendar .today-tag {
+      font-size: 0.65rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    #ValCalendar .day-holidays {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 6px;
+    }
+
+    #ValCalendar .holiday-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #ValCalendar .cat-civic { background: var(--sky-soft); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.3); }
+    #ValCalendar .cat-seasonal { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
+    #ValCalendar .cat-festival { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.3); }
+    #ValCalendar .cat-sacred { background: var(--accent-soft); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.3); }
+    #ValCalendar .cat-memorial { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+    /* Day Inspector & Holiday Manager */
+    #ValCalendar .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #ValCalendar .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    #ValCalendar .form-full {
+      grid-column: 1 / -1;
+    }
+
+    #ValCalendar .field-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    #ValCalendar .form-grid input,
+#ValCalendar .form-grid select {
+      width: 100%;
+    }
+
+    #ValCalendar .holiday-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    #ValCalendar .holiday-row {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    #ValCalendar .holiday-row-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    #ValCalendar .holiday-row-title {
+      font-weight: 600;
+      color: #fff;
+    }
+
+    #ValCalendar .holiday-row-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    #ValCalendar .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    #ValCalendar .export-box {
+      display: none;
+      margin-top: 12px;
+    }
+
+    #ValCalendar .export-box.active {
+      display: block;
+    }
+
+    #ValCalendar textarea {
+      width: 100%;
+      height: 150px;
+      background: #0b0d12;
+      color: #a5f3fc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      resize: vertical;
+    }
+
+    /* Converter */
+    #ValCalendar .converter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+
+    #ValCalendar .converter-result {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border-left: 3px solid var(--sky);
+    }
+
+    /* Archives of Reality theme overrides */
+    #ValCalendar {
+      --bg: #000;
+      --surface: rgba(5, 5, 5, 0.94);
+      --surface-alt: rgba(16, 8, 29, 0.92);
+      --border: #be7c01;
+      --text: #be7c01;
+      --muted: #946700;
+      --accent: purple;
+      --accent-soft: rgba(128, 0, 128, 0.22);
+      --gold: #be7c01;
+      --gold-soft: rgba(190, 124, 1, 0.14);
+      --emerald: #a66d00;
+      --emerald-soft: rgba(190, 124, 1, 0.14);
+      --rose: #bc7a00;
+      --rose-soft: rgba(190, 124, 1, 0.14);
+      --sky: #be7c01;
+      --sky-soft: rgba(190, 124, 1, 0.14);
+    }
+
+    #ValCalendar {
+      background-color: #000;
+      background-image: url('./images/AverageTuesday.png');
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-attachment: fixed;
+      background-size: cover;
+      color: var(--text);
+      font-family: 'Courier New', Courier, monospace;
+      padding: 20px;
+    }
+
+    #ValCalendar h1,
+#ValCalendar .card-title,
+#ValCalendar .val-date-big,
+#ValCalendar .holiday-row-title {
+      color: purple;
+    }
+
+    #ValCalendar h1 {
+      text-align: center;
+    }
+
+    #ValCalendar .subtitle,
+#ValCalendar .stat-label,
+#ValCalendar .progress-meta,
+#ValCalendar .field-label,
+#ValCalendar .holiday-row-meta {
+      color: #946700;
+    }
+
+    #ValCalendar header {
+      border-bottom: 0;
+    }
+
+    #ValCalendar .card,
+#ValCalendar .holiday-row,
+#ValCalendar .day-cell,
+#ValCalendar .converter-result {
+      background: rgba(5, 5, 5, 0.94);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 0 5px rgba(190, 124, 1, 0.72);
+    }
+
+    #ValCalendar .card {
+      padding: 20px;
+    }
+
+    #ValCalendar .val-time-big {
+      color: #be7c01;
+    }
+
+    #ValCalendar .today-holiday-banner {
+      background: rgba(190, 124, 1, 0.12);
+      border: 1px solid #be7c01;
+      border-radius: 10px;
+    }
+
+    #ValCalendar .today-holiday-label {
+      color: #be7c01;
+    }
+
+    #ValCalendar .today-holiday-names {
+      color: purple;
+    }
+
+    #ValCalendar .progress-track {
+      background: #160b29;
+      border: 1px solid #3a1e4f;
+    }
+
+    #ValCalendar .progress-fill,
+#ValCalendar .progress-fill.year {
+      background: purple;
+    }
+
+    #ValCalendar button,
+#ValCalendar select,
+#ValCalendar input,
+#ValCalendar textarea {
+      background: #050505;
+      color: #be7c01;
+      border: 2px double purple;
+      border-radius: 30px;
+      font-family: 'Courier New', Courier, monospace;
+      box-shadow: 0 0 5px rgba(128, 0, 128, 0.8);
+    }
+
+    #ValCalendar button {
+      background: #be7c01;
+      color: #1a1044;
+    }
+
+    #ValCalendar button:hover {
+      background: #d39310;
+      border-color: purple;
+    }
+
+    #ValCalendar button.primary {
+      background: #be7c01;
+      border: 2px double purple;
+      color: #1a1044;
+    }
+
+    #ValCalendar button.primary:hover {
+      background: #d39310;
+    }
+
+    #ValCalendar button.danger {
+      background: #be7c01;
+      border: 2px double purple;
+      color: #1a1044;
+    }
+
+    #ValCalendar button.danger:hover {
+      background: #160b29;
+      color: #d39310;
+    }
+
+    #ValCalendar input,
+#ValCalendar select,
+#ValCalendar textarea {
+      border-radius: 10px;
+    }
+
+    #ValCalendar textarea {
+      background: #160b29;
+      color: #be7c01;
+      border: 2px solid #be7c01;
+      box-shadow: none;
+    }
+
+    #ValCalendar .day-cell {
+      background: #0b061465;
+      border-radius: 12px;
+      box-shadow: none;
+    }
+
+    #ValCalendar .day-cell:hover {
+      border-color: purple;
+    }
+
+    #ValCalendar .day-cell.today {
+      border: 2px solid purple;
+      background: rgba(128, 0, 128, 0.18);
+    }
+
+    #ValCalendar .day-cell.selected {
+      box-shadow: 0 0 0 2px #be7c01;
+    }
+
+    #ValCalendar .today-tag {
+      background: purple;
+    }
+
+    #ValCalendar .cat-civic,
+#ValCalendar .cat-seasonal,
+#ValCalendar .cat-festival,
+#ValCalendar .cat-sacred,
+#ValCalendar .cat-memorial {
+      color: #be7c01;
+      background: rgba(190, 124, 1, 0.12);
+      border: 1px solid #be7c01;
+    }
+
+    #ValCalendar .cat-sacred {
+      color: #c49ad8;
+      background: rgba(128, 0, 128, 0.18);
+      border-color: purple;
+    }
+
+    #ValCalendar .converter-result {
+      border-left: 3px solid purple;
+    }
