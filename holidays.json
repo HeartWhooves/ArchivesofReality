@@ -19,13 +19,6 @@
     "name": "Zenith",
     "category": "seasonal",
     "note": "Exact midpoint of the year"
-  },
-  {
-    "id": "usr_1796367962668",
-    "month": 9,
-    "day": 9,
-    "name": "test",
-    "category": "festival",
-    "note": "test"
   }
+
 ]

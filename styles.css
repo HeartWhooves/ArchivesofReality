@@ -1411,6 +1411,7 @@ summary {
       background: #be7c01;
       border: 2px double purple;
       color: #1a1044;
+      display: none; 
     }
 
     #ValCalendar button.danger:hover {
